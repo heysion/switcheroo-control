@@ -541,6 +541,15 @@ class Tests(dbusmock.DBusTestCase):
         self.assertEqual(out.returncode, 0, "'switcherooctl launch --gpu=1' failed")
         assert('DRI_PRIME=pci-0000_01_00_0' in str(out.stdout))
 
+    def test_cmdline_tool_failures(self):
+        '''Assert missing files are handled gracefully'''
+        builddir = os.getenv('top_builddir', '.')
+        tool_path = os.path.join(builddir, 'src', 'switcherooctl')
+
+        out = subprocess.run([tool_path, '/not/a/file'], capture_output=True, text=True)
+        self.assertEqual(out.returncode, 1, "'switcherooctl /not/a/file' succeeded")
+        self.assertEqual(out.stderr, "No such file or directory\n")
+
     #
     # Helper methods
     #
