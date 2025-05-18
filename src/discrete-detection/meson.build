@@ -18,3 +18,14 @@ if libdrm.found() and libdrm_nouveau.found()
     install_dir: libexecdir,
   )
 endif
+
+if libdrm.found() and drm_xe
+  xe_deps = [gio, gudev, libdrm]
+  xe_discrete = executable('switcheroo-control-check-discrete-xe',
+    files('xe.c'),
+    dependencies: xe_deps,
+    include_directories: libdrm.get_pkgconfig_variable('includedir'),
+    install: true,
+    install_dir: libexecdir,
+  )
+endif

@@ -45,3 +45,9 @@ option('libdrm_amdgpu',
   type: 'feature',
   value: 'auto'
 )
+
+option('drm_xe',
+  description: 'Whether the kernel provided xe drm header should be used to probe Intel GPUs',
+  type: 'feature',
+  value: 'auto'
+)

@@ -77,3 +77,43 @@ if libdrm.found() and libdrm_nouveau.found()
     should_fail: false
   )
 endif
+
+if drm_xe
+    xe_mock_lib = shared_library(
+        'drm_xe_mock',
+        files('drm_xe_mock.c')
+    )
+
+    test(
+        'test xe detection with invalid device',
+        xe_discrete,
+        args: ['NO_GPU'],
+        env: environment({'LD_PRELOAD': xe_mock_lib.full_path()}),
+        should_fail: true
+    )
+
+    test(
+        'test xe detection with non-Intel GPU',
+        xe_discrete,
+        args: ['OTHER_GPU'],
+        env: environment({'LD_PRELOAD': xe_mock_lib.full_path()}),
+        should_fail: true
+    )
+
+    test(
+        'test xe detection with Intel Integrated GPU',
+        xe_discrete,
+        args: ['XE_IGPU'],
+        env: environment({'LD_PRELOAD': xe_mock_lib.full_path()}),
+        should_fail: true
+    )
+
+    test(
+        'test xe detection with Intel Discrete GPU',
+        xe_discrete,
+        args: ['XE_DGPU'],
+        env: environment({'LD_PRELOAD': xe_mock_lib.full_path()}),
+        should_fail: false
+    )
+
+endif
