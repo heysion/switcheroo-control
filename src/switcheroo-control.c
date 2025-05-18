@@ -38,6 +38,7 @@ typedef struct {
 	GMainLoop *loop;
 	GDBusNodeInfo *introspection_data;
 	GDBusConnection *connection;
+	GVariant *props;
 	guint name_id;
 	gboolean init_done;
 
@@ -74,6 +75,7 @@ free_control_data (ControlData *data)
 	g_clear_pointer (&data->introspection_data, g_dbus_node_info_unref);
 	g_clear_object (&data->connection);
 	g_clear_pointer (&data->loop, g_main_loop_unref);
+	g_clear_pointer (&data->props, g_variant_unref);
 	g_free (data);
 }
 
@@ -108,7 +110,7 @@ static void
 send_dbus_event (ControlData *data)
 {
 	GVariantBuilder props_builder;
-	GVariant *props_changed = NULL;
+	g_autoptr (GVariant) props_changed = NULL;
 
 	if (data->connection == NULL) {
 		g_debug ("Not sending D-Bus event, D-Bus not ready");
@@ -128,12 +130,22 @@ send_dbus_event (ControlData *data)
 				       g_variant_builder_end (&props_builder),
 				       g_variant_new_strv (NULL, 0));
 
+	if (data->props && g_variant_equal (props_changed, data->props)) {
+		/* data is the same as before */
+		return;
+	}
+
+	g_clear_pointer (&data->props, g_variant_unref);
+	data->props = g_variant_ref_sink (props_changed);
+	props_changed = NULL;
+
 	g_dbus_connection_emit_signal (data->connection,
 				       NULL,
 				       CONTROL_PROXY_DBUS_PATH,
 				       "org.freedesktop.DBus.Properties",
 				       "PropertiesChanged",
-				       props_changed, NULL);
+				       data->props, NULL);
+
 }
 
 static GVariant *
@@ -468,16 +480,12 @@ uevent_cb (GUdevClient *client,
 
 	cards = get_drm_cards (data);
 	num_gpus = cards->len;
-	if (num_gpus != data->num_gpus) {
-		g_debug ("GPUs added or removed (old: %d new: %d)",
-			 data->num_gpus, num_gpus);
-		g_ptr_array_free (data->cards, TRUE);
-		data->cards = cards;
-		data->num_gpus = cards->len;
-		send_dbus_event (data);
-	} else {
-		g_ptr_array_free (cards, TRUE);
-	}
+	g_debug ("GPUs updated (old: %d new: %d)",
+		 data->num_gpus, num_gpus);
+	g_ptr_array_free (data->cards, TRUE);
+	data->cards = cards;
+	data->num_gpus = cards->len;
+	send_dbus_event (data);
 }
 
 static void
