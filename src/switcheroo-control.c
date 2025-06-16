@@ -29,6 +29,7 @@
 typedef struct {
 	GUdevDevice *dev;
 	char *name;
+	char *id;
 	GPtrArray *env;
 	gboolean is_default;
 } CardData;
@@ -90,6 +91,7 @@ build_gpus_variant (ControlData *data)
 
 		g_variant_builder_init (&asv_builder, G_VARIANT_TYPE ("a{sv}"));
 		g_variant_builder_add (&asv_builder, "{sv}", "Name", g_variant_new_string (card->name));
+		g_variant_builder_add (&asv_builder, "{sv}", "Id", g_variant_new_string (card->id));
 		g_variant_builder_add (&asv_builder, "{sv}", "Environment",
 				       g_variant_new_strv ((const gchar * const *) card->env->pdata, card->env->len));
 		g_variant_builder_add (&asv_builder, "{sv}", "Default",
@@ -333,6 +335,19 @@ bail:
 	return g_strdup ("Unknown Graphics Controller");
 }
 
+static char *
+get_card_id (GUdevDevice *d)
+{
+	char *id;
+	id = g_strdup (g_udev_device_get_property (d, "ID_PATH_TAG"));
+	if (id)
+		return id;
+
+	id = g_strdup (g_udev_device_get_name (d));
+	
+	return id;
+}
+
 static gboolean
 get_card_is_default (GUdevDevice *d)
 {
@@ -356,6 +371,7 @@ get_card_data (GUdevClient *client,
 	data = g_new0 (CardData, 1);
 	data->dev = g_object_ref (d);
 	data->name = get_card_name (d);
+	data->id = get_card_id (d);
 	data->env = env;
 	data->is_default = get_card_is_default (d);
 
