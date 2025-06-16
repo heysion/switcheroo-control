@@ -360,7 +360,7 @@ class Tests(dbusmock.DBusTestCase):
         self.assertEqual(len(sc_env), 4)
         self.assertEqual(sc_env[0], 'DRI_PRIME')
         self.assertEqual(sc_env[1], 'pci-0000_00_02_0')
-        self.assertEqual(sc_env[2], 'VK_LOADER_DRIVER_SELECT')
+        self.assertEqual(sc_env[2], 'VK_LOADER_DRIVERS_SELECT')
         self.assertEqual(sc_env[3], '*intel*')
         self.assertEqual(gpus[0]['Default'], True)
 
@@ -418,7 +418,7 @@ class Tests(dbusmock.DBusTestCase):
         self.assertEqual(len(sc_env), 4)
         self.assertEqual(sc_env[0], 'DRI_PRIME')
         self.assertEqual(sc_env[1], 'pci-0000_00_02_0')
-        self.assertEqual(sc_env[2], 'VK_LOADER_DRIVER_SELECT')
+        self.assertEqual(sc_env[2], 'VK_LOADER_DRIVERS_SELECT')
         self.assertEqual(sc_env[3], '*intel*')
         self.assertEqual(gpu['Default'], True)
 
@@ -483,7 +483,7 @@ class Tests(dbusmock.DBusTestCase):
         self.assertIn('__GLX_VENDOR_LIBRARY_NAME', sc_env)
         self.assertIn('__NV_PRIME_RENDER_OFFLOAD', sc_env)
         self.assertIn('__VK_LAYER_NV_optimus', sc_env)
-        self.assertIn('VK_LOADER_DRIVER_SELECT', sc_env)
+        self.assertIn('VK_LOADER_DRIVERS_SELECT', sc_env)
 
         def get_sc_env(name):
             i = sc_env.index(name)
@@ -492,7 +492,7 @@ class Tests(dbusmock.DBusTestCase):
         self.assertEqual(get_sc_env('__GLX_VENDOR_LIBRARY_NAME'), 'nvidia')
         self.assertEqual(get_sc_env('__NV_PRIME_RENDER_OFFLOAD'), '1')
         self.assertEqual(get_sc_env('__VK_LAYER_NV_optimus'), 'NVIDIA_only')
-        self.assertEqual(get_sc_env('VK_LOADER_DRIVER_SELECT'), '*nvidia*')
+        self.assertEqual(get_sc_env('VK_LOADER_DRIVERS_SELECT'), '*nvidia*')
 
         self.stop_daemon()
 
@@ -527,7 +527,7 @@ class Tests(dbusmock.DBusTestCase):
 
         out = subprocess.run([tool_path], capture_output=True)
         self.assertEqual(out.returncode, 0, "'switcherooctl' call failed")
-        self.assertEqual(out.stdout.decode('UTF-8'), 'Device: 0\n  Name:        Intel® UHD Graphics 620 (Kabylake GT2)\n  Default:     yes\n  Environment: DRI_PRIME=pci-0000_00_02_0 VK_LOADER_DRIVER_SELECT=*intel*\n\nDevice: 1\n  Name:        GM108M [GeForce 930MX]\n  Default:     no\n  Environment: DRI_PRIME=pci-0000_01_00_0\n')
+        self.assertEqual(out.stdout.decode('UTF-8'), 'Device: 0\n  Name:        Intel® UHD Graphics 620 (Kabylake GT2)\n  Default:     yes\n  Environment: DRI_PRIME=pci-0000_00_02_0 VK_LOADER_DRIVERS_SELECT=*intel*\n\nDevice: 1\n  Name:        GM108M [GeForce 930MX]\n  Default:     no\n  Environment: DRI_PRIME=pci-0000_01_00_0\n')
 
         out = subprocess.run([tool_path, 'launch', '--gpu', '0', 'env'], capture_output=True)
         self.assertEqual(out.returncode, 0, "'switcherooctl launch --gpu 0' failed")

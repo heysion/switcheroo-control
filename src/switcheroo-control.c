@@ -290,7 +290,7 @@ get_card_env (GUdevClient *client,
 	/* XXX: this doesn't work with multi-nvidia setups */
 	vk_driver_match = get_vk_driver_match (g_udev_device_get_driver (parent));
 	if (vk_driver_match != NULL) {
-		g_ptr_array_add (array, g_strdup ("VK_LOADER_DRIVER_SELECT"));
+		g_ptr_array_add (array, g_strdup ("VK_LOADER_DRIVERS_SELECT"));
 		g_ptr_array_add (array, g_strdup (vk_driver_match));
 	}
 
