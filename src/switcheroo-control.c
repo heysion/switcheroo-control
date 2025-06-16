@@ -238,9 +238,11 @@ get_vk_driver_match (const char *driver)
 		const char *kernel_driver;
 		const char *match;
 	} matches[] = {
+		{ "amdgpu", "*radeon*" },
 		{ "i915", "*intel*" },
 		{ "nvidia", "*nvidia*" },
-		{ "radeon", "*radeon*" }
+		{ "radeon", "*radeon*" },
+		{ "xe", "*intel*" }
 	};
 	guint i;
 
