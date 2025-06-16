@@ -1,0 +1,1 @@
+DRIVERS=="amdgpu", SUBSYSTEM=="drm", PROGRAM="@libexecdir@/switcheroo-control-check-discrete-amdgpu $env{DEVNAME}", TAG+="switcheroo-discrete-gpu"
