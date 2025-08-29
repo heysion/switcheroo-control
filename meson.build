@@ -1,5 +1,5 @@
 project('switcheroo-control', 'c',
-  version : '2.6',
+  version : '3.0',
   license: 'GPLv3+',
   default_options : [
     'buildtype=debugoptimized',
