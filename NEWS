@@ -1,3 +1,14 @@
+3.0
+---
+
+This release adds new API to discover discrete GPUs. Currently discrete
+GPU detection works with amdgpu, nouveau, i915, xe, and the proprietary
+NVIDIA driver. See the Discrete boolean key in the GPUs property list.
+
+switcheroo-control now includes the enviranment variable
+VK_LOADER_DRIVERS_SELECT for selecting the approriate Vulkan driver. The
+Xe and AMDGPU drivers were also added to the Vulkan driver list.
+
 2.6
 ---
 
