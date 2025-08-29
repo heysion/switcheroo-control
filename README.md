@@ -1,10 +1,7 @@
 switcheroo-control
 ==================
 
-D-Bus service to check the availability of dual-GPU
-
-See https://developer.gnome.org/switcheroo-control/ for
-developer information.
+D-Bus service to check the availability of dual-GPU.
 
 Installation
 ------------
