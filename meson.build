@@ -24,6 +24,7 @@ libdrm = dependency('libdrm', version: '>= 2.4.97', required: get_option('libdrm
 libdrm_nouveau = dependency('libdrm_nouveau', version: '>= 2.4.97', required: get_option('libdrm_nouveau'))
 libdrm_amdgpu = dependency('libdrm_amdgpu', version: '>= 2.4.97', required: get_option('libdrm_amdgpu'))
 drm_xe = cc.has_header('drm/xe_drm.h', include_directories: include_directories(libdrm.get_pkgconfig_variable('includedir')), dependencies: [libdrm], required: get_option('drm_xe'))
+vulkan = dependency('vulkan', required: get_option('vulkan'))
 
 systemd_systemunitdir = get_option('systemdsystemunitdir')
 if systemd_systemunitdir == ''
