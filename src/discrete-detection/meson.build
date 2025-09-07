@@ -29,3 +29,14 @@ if libdrm.found() and drm_xe
     install_dir: libexecdir,
   )
 endif
+
+if vulkan.found()
+  vulkan_deps = [gio, gudev, vulkan]
+  vulkan_discrete = executable('switcheroo-control-check-discrete-vulkan',
+    files('vulkan.c'),
+    dependencies: vulkan_deps,
+    include_directories: libdrm.get_pkgconfig_variable('includedir'),
+    install: true,
+    install_dir: libexecdir,
+  )
+endif

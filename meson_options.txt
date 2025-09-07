@@ -51,3 +51,9 @@ option('drm_xe',
   type: 'feature',
   value: 'auto'
 )
+
+option('vulkan',
+  description: 'Whether to use Vulkan to discover ',
+  type: 'feature',
+  value: 'auto'
+)
