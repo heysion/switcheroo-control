@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
+#include <amdgpu.h>
 #include <amdgpu_drm.h>
 
 enum {
@@ -34,13 +35,13 @@ open64 (const char *pathname,
 }
 
 int
-amdgpu_device_initialize (int       fd,
-                          uint32_t *major_version,
-                          uint32_t *minor_version,
-                          int      *device_handle)
+amdgpu_device_initialize (int                   fd,
+                          uint32_t             *major_version,
+                          uint32_t             *minor_version,
+                          amdgpu_device_handle *device_handle)
 {
 	/* Store the fd in the device handle for access in query_info */
-	*device_handle = fd;
+	*device_handle = (amdgpu_device_handle)fd;
 
 	if (fd != AMDGPU_DGPU && fd != AMDGPU_IAPU)
 		return 1;
@@ -49,18 +50,18 @@ amdgpu_device_initialize (int       fd,
 }
 
 int
-amdgpu_query_info (int       device_handle,
-                   unsigned  info_id,
-                   unsigned  size,
-                   void     *value)
+amdgpu_query_info (amdgpu_device_handle device,
+                   unsigned             info_id,
+                   unsigned             size,
+                   void                *value)
 {
 	struct drm_amdgpu_info_device *device_info = value;
 
-	if (device_handle == AMDGPU_DGPU) {
+	if (device == AMDGPU_DGPU) {
 		device_info->ids_flags = 0;
 		return 0;
 	}
-	if (device_handle == AMDGPU_IAPU) {
+	if (device == AMDGPU_IAPU) {
 		device_info->ids_flags = AMDGPU_IDS_FLAGS_FUSION;
 		return 0;
 	}
